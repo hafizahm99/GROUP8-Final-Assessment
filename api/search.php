@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../config/init.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/catalog.php';
+$_GET = array_filter($_GET, 'is_string');   // ignore ?q[]=x style input
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
