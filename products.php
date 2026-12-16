@@ -3,6 +3,7 @@ require_once __DIR__ . '/config/init.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/auth_check.php';
 require_once __DIR__ . '/includes/catalog.php';
+$_GET = array_filter($_GET, 'is_string');   // ignore ?q[]=x style input
 $title = 'Products';
 $result = search_products($conn, $_GET);
 $cats = $conn->query('SELECT category_id, category_name FROM categories ORDER BY category_name')->fetch_all(MYSQLI_ASSOC);
