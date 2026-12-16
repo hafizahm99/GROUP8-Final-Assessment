@@ -6,7 +6,12 @@ require_once __DIR__ . '/includes/catalog.php';
 $_GET = array_filter($_GET, 'is_string');   // ignore ?q[]=x style input
 $title = 'Products';
 $result = search_products($conn, $_GET);
-$cats = $conn->query('SELECT category_id, category_name FROM categories ORDER BY category_name')->fetch_all(MYSQLI_ASSOC);
+$cats = $conn->query(
+ "SELECT c.category_id, c.category_name, COUNT(p.product_id) AS in_stock
+  FROM categories c
+  LEFT JOIN products p ON p.category_id = c.category_id AND p.is_active = 1 AND p.stock > 0
+  GROUP BY c.category_id, c.category_name
+  ORDER BY c.category_name")->fetch_all(MYSQLI_ASSOC);
 $sel = fn($k, $v) => (($_GET[$k] ?? '') == $v) ? 'selected' : '';
 require __DIR__ . '/includes/header.php';
 ?>
