@@ -38,7 +38,13 @@ require __DIR__ . '/includes/header.php';
     <tbody>
     <?php foreach ($cart['items'] as $i): ?>
       <tr>
-        <td data-label="Product"><?= e($i['product_name']) ?></td>
+       <td data-label="Product">
+           <a class="cart-product" href="<?= e(u('/product.php?id=' . (int)$i['product_id'])) ?>">
+               <span class="cart-thumb"><?= product_img($i['image_path'], $i['product_name']) ?></span>
+               <?= e($i['product_name']) ?>
+            </a>
+        </td>
+          
         <td data-label="Price">RM <?= number_format((float)$i['price'], 2) ?></td>  
         <td data-label="Qty">
 
