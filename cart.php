@@ -74,6 +74,9 @@ require __DIR__ . '/includes/header.php';
     <tfoot><tr><th colspan="3">Subtotal (<?= (int)$cart['count'] ?> items)</th>
       <th colspan="2">RM <?= number_format($cart['subtotal'], 2) ?></th></tr></tfoot>
   </table></div>
-  <p><a class="btn" href="<?= e(u('/checkout.php')) ?>">Proceed to checkout</a></p>
-<?php endif; ?>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+  <?php if ($cart['problems']): ?>
+      <p class="muted">Please fix the highlighted items before checking out.</p>
+  <?php else: ?>
+      <p><a class="btn" href="<?= e(u('/checkout.php')) ?>">Proceed to checkout</a></p>
+  <?php endif; ?>
+  <?php require __DIR__ . '/includes/footer.php'; ?>
