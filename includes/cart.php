@@ -103,5 +103,11 @@ function cart_count(mysqli $conn): int { return array_sum(cart_load($conn)); }
 function merge_guest_cart(mysqli $conn): void {
     $guest = $_SESSION['cart'] ?? [];
     unset($_SESSION['cart']);
-    foreach ($guest as $pid => $qty) cart_add($conn, (int)$pid, (int)$qty);
+    foreach ($guest as $pid => $qty) {
+        $pid   = (int)$pid;
+        $stock = cart_stock($conn, $pid);
+        if ($stock === null) continue;                          // product no longer available
+        $new = min((cart_load($conn)[$pid] ?? 0) + (int)$qty, $stock);   // cap at stock instead of dropping
+        if ($new >= 1) cart_store($conn, $pid, $new);
+    }
 }
