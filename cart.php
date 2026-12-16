@@ -38,6 +38,10 @@ require __DIR__ . '/includes/header.php';
     <tbody>
     <?php foreach ($cart['items'] as $i): ?>
       <tr>
+        <td data-label="Product"><?= e($i['product_name']) ?></td>
+        <td data-label="Price">RM <?= number_format((float)$i['price'], 2) ?></td>  
+        <td data-label="Qty">
+
         <td><?= e($i['product_name']) ?></td>
         <td>RM <?= number_format((float)$i['price'], 2) ?></td>
         <td>
@@ -49,7 +53,7 @@ require __DIR__ . '/includes/header.php';
             <button type="submit">Update</button>
           </form>
         </td>
-        <td>RM <?= number_format((float)$i['line_total'], 2) ?></td>
+        <td data-label="Total">RM <?= number_format((float)$i['line_total'], 2) ?></td>
         <td>
           <form method="post" class="inline">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
