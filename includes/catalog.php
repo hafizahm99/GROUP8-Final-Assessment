@@ -22,6 +22,7 @@ function search_products(mysqli $conn, array $in): array {
 
     $min = $in['min'] ?? ''; $max = $in['max'] ?? '';
     if (is_numeric($min) && $min >= 0) { $where[] = 'p.price >= ?'; $types .= 'd'; $args[] = (float)$min; }
+    if (is_numeric($min) && is_numeric($max) && (float)$max > 0 && (float)$min > (float)$max) {[$min, $max] = [$max, $min];}  // swap instead of showing an empty page
     if (is_numeric($max) && $max > 0)  { $where[] = 'p.price <= ?'; $types .= 'd'; $args[] = (float)$max; }
 
     $order    = SORTS[$in['sort'] ?? ''] ?? SORTS['name_asc'];   // whitelist: never raw user input in ORDER BY
