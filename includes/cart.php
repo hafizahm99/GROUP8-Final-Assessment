@@ -47,8 +47,9 @@ function cart_stock(mysqli $conn, int $pid): ?int {
 function cart_add(mysqli $conn, int $pid, int $qty): array {
     if ($qty < 1) return cart_fail('Quantity must be a whole number of at least 1.');
     $stock = cart_stock($conn, $pid);
-    if ($stock === null) return cart_fail('This product is not available.');
-    $new = (cart_load($conn)[$pid] ?? 0) + $qty;
+    $have = cart_load($conn)[$pid] ?? 0;
+    $new  = $have + $qty;
+    if ($new > $stock) return cart_fail($have ? "You already have $have in your cart; only $stock in stock." : "Only $stock in stock.");
     if ($new > $stock) return cart_fail("Only $stock in stock.");
     cart_store($conn, $pid, $new);
     return ['ok' => true, 'msg' => 'Added to cart.'];
