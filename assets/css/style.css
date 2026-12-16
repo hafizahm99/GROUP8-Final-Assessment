@@ -39,3 +39,11 @@ form.inline { display:inline-flex; gap:.4rem; align-items:center; margin:0; }
 form.inline input[type=number] { width:5rem; }
 @media (max-width: 768px) { .detail { grid-template-columns:1fr; } }
 @media (max-width: 480px) { .grid { grid-template-columns:repeat(2,1fr); } .site-header nav { width:100%; } }
+@media (max-width: 600px) {
+  .table-wrap table, .table-wrap tbody, .table-wrap tfoot,
+  .table-wrap tr, .table-wrap td, .table-wrap th { display:block; }
+  .table-wrap thead { position:absolute; left:-9999px; }          /* hidden visually, kept for screen readers */
+  .table-wrap tr { background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:.75rem; padding:.5rem; }
+  .table-wrap td, .table-wrap tfoot th { display:flex; justify-content:space-between; gap:1rem; border:0; padding:.35rem .5rem; }
+  .table-wrap td::before { content:attr(data-label); color:var(--muted); }
+}
