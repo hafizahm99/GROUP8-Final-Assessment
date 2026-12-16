@@ -38,6 +38,7 @@ async function load(page = 1) {
     if (data.rows.length) grid.replaceChildren(...data.rows.map(card));
     else grid.textContent = 'No products match your search.';
     count.textContent = data.total + ' product(s) found';
+    history.replaceState(null, '', '?' + params);   // refresh and shared links keep the filters
     pager.replaceChildren();
     if (data.pages > 1) {
       pager.append(btn('Prev', data.page - 1, data.page <= 1),
