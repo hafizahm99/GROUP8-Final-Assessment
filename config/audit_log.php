@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -59,5 +58,3 @@ function record_audit_log(
 
     return $success;
 }
-
-?>
