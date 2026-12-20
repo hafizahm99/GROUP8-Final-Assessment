@@ -1,12 +1,13 @@
 <?php
 mysqli_report(MYSQLI_REPORT_OFF);        // handle errors ourselves, never print them
 
-$host = getenv('DB_HOST') ?: 'localhost';
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
-$database = getenv('DB_NAME') ?: 'sarawak_craft_store';
+$host = getenv('MYSQLHOST') ?: 'localhost';
+$user = getenv('MYSQLUSER') ?: 'root';
+$pass = getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : '';
+$db   = getenv('MYSQLDATABASE') ?: 'sarawak_craft_store';
+$port = (int)(getenv('MYSQLPORT') ?: 3306);
 
-$conn = @new mysqli($host, $username, $password, $database);
+$conn = new mysqli($host, $user, $pass, $db, $port);
 
 if ($conn->connect_error) {
     error_log('DB connection failed: ' . $conn->connect_error);
