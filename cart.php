@@ -38,19 +38,14 @@ require __DIR__ . '/includes/header.php';
     <tbody>
     <?php foreach ($cart['items'] as $i): ?>
       <tr>
-       <td data-label="Product">
-           <a class="cart-product" href="<?= e(u('/product.php?id=' . (int)$i['product_id'])) ?>">
-               <span class="cart-thumb"><?= product_img($i['image_path'], $i['product_name']) ?></span>
-               <?= e($i['product_name']) ?>
-            </a>
+        <td data-label="Product">
+          <a class="cart-product" href="<?= e(u('/product.php?id=' . (int)$i['product_id'])) ?>">
+            <span class="cart-thumb"><?= product_img($i['image_path'], $i['product_name']) ?></span>
+            <?= e($i['product_name']) ?>
+          </a>
         </td>
-          
-        <td data-label="Price">RM <?= number_format((float)$i['price'], 2) ?></td>  
+        <td data-label="Price">RM <?= number_format((float)$i['price'], 2) ?></td>
         <td data-label="Qty">
-
-        <td><?= e($i['product_name']) ?></td>
-        <td>RM <?= number_format((float)$i['price'], 2) ?></td>
-        <td>
           <form method="post" class="inline">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="action" value="update">
@@ -75,8 +70,9 @@ require __DIR__ . '/includes/header.php';
       <th colspan="2">RM <?= number_format($cart['subtotal'], 2) ?></th></tr></tfoot>
   </table></div>
   <?php if ($cart['problems']): ?>
-      <p class="muted">Please fix the highlighted items before checking out.</p>
+    <p class="muted">Please fix the highlighted items before checking out.</p>
   <?php else: ?>
-      <p><a class="btn" href="<?= e(u('/checkout.php')) ?>">Proceed to checkout</a></p>
+    <p><a class="btn" href="<?= e(u('/checkout.php')) ?>">Proceed to checkout</a></p>
   <?php endif; ?>
-  <?php require __DIR__ . '/includes/footer.php'; ?>
+<?php endif; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
