@@ -95,6 +95,25 @@ if (!$result) {
             background-color: #105437;
         }
 
+        .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.back-button {
+    background-color: #6c757d;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background-color: #545b62;
+}
+
         .user-info {
             color: #666;
             font-size: 18px;
@@ -201,6 +220,11 @@ if (!$result) {
     <div class="header">
 
         <h1>Product Management</h1>
+
+        <div class="header-actions">
+        <a href="index.php" class="back-button">
+            &larr; Back to Store
+        </a>
 
         <a href="add_product.php" class="add-button">
             + Add Product
