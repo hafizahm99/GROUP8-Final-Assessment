@@ -1,3 +1,3 @@
 </main>
-<footer class="site-footer">&copy; 2026 Sarawak Crafts (course project, mock store)</footer>
+<footer class="site-footer">&copy; 2026 Sarawak Crafts </footer>
 </body></html>
