@@ -34,3 +34,16 @@ function csrf_valid(): bool {
 function csrf_check(): void {
     if (!csrf_valid()) { http_response_code(403); exit('Invalid request. Please go back, refresh the page and try again.'); }
 }
+function require_admin(bool $json = false): void {
+    $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? '');
+    if ($role !== 'admin') {
+        http_response_code(403);
+        if ($json) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['error' => 'Admin access required.']);
+        } else {
+            exit('Admin access required.');
+        }
+        exit;
+    }
+}
