@@ -1,7 +1,7 @@
 <?php
 // Cart storage: members use the carts / cart_items tables; guests use the session.
 // Guest items are merged into the member cart at login.
-require_once __DIR__ . '/includes/catalog.php';   // gives us product_img()
+require_once __DIR__ . '/catalog.php';   // gives us product_img()
 
 function member_cart_id(mysqli $conn, bool $create = true): ?int {
     $uid = (int)$_SESSION['user_id'];
