@@ -7,7 +7,7 @@ require_once __DIR__ . '/../config/auth_check.php';
 
 // Server-side admin check (matches your config/auth_check.php session structure)
 if (function_exists('require_admin')) {
-    require_admin();
+    require_admin(true);
 } else {
     $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? '');
     if ($role !== 'admin') {
