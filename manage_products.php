@@ -231,7 +231,7 @@ if (!$result) {
         </a>
 
     </div>
-
+    </div>
     <div class="user-info">
         Signed in as
         <?php echo (int) $_SESSION['user_id']; ?>
