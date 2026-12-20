@@ -6,8 +6,8 @@ require_once __DIR__ . '/includes/catalog.php';
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $p = null;
 if ($id) {
-    $st = $conn->prepare('SELECT p.*, c.category_name FROM products p JOIN categories c ON c.category_id = p.category_id
-                          WHERE p.product_id = ? AND p.is_active = 1 AND p.availability = 'Available'');
+    $st = $conn->prepare("SELECT p.*, c.category_name FROM products p JOIN categories c ON c.category_id = p.category_id
+                          WHERE p.product_id = ? AND p.is_active = 1 AND p.availability = 'Available'");
     $st->bind_param('i', $id); $st->execute();
     $p = $st->get_result()->fetch_assoc(); $st->close();
 }
