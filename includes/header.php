@@ -16,7 +16,9 @@ $cartCount = cart_count($conn);
   <nav>
     <a href="<?= e(u('/products.php')) ?>">Products</a>
     <a href="<?= e(u('/cart.php')) ?>">Cart (<?= (int)$cartCount ?>)</a>
-    <?php if (is_admin()): ?><a href="<?= e(u('/manage_products.php')) ?>">Manage products</a><?php endif; ?>
+    <?php if (!empty($_SESSION['user_id'])): ?><a href="<?= e(u('/my_orders.php')) ?>">My orders</a><?php endif; ?>
+    <?php if (is_admin()): ?><a href="<?= e(u('/manage_products.php')) ?>">Manage products</a>
+      <a href="<?= e(u('/admin_orders.php')) ?>">Manage orders</a><?php endif; ?>
     <?php if (!empty($_SESSION['user_id'])): ?>
       <span class="who"><?= e($_SESSION['full_name'] ?? '') ?></span>
       <form method="post" action="<?= e(u('/auth/logout.php')) ?>" class="inline">
