@@ -1,6 +1,6 @@
 # Sarawak Craft Store
 
-**Live site:** https://YOUR-SITE-URL-HERE
+**Live site:** http://localhost/sarawak-craft-store/index.php
 *(Online until at least 31 January 2027. Replace the link above with your real public URL.)*
 
 A mock online store selling Sarawak crafts (Pua Kumbu, beadwork, woven products, wood carvings, pottery and souvenirs). Built for TMT3693 / TMN3223 Web Application Development, Final Assessment.
