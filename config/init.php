@@ -47,3 +47,39 @@ function require_admin(bool $json = false): void {
         exit;
     }
 }
+
+function log_audit(
+    mysqli $conn,
+    int $admin_user_id,
+    string $action_type,
+    string $entity_type,
+    int $entity_id,
+    ?string $old_value = null,
+    ?string $new_value = null
+): void {
+    $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? null;
+    if ($ip !== null && str_contains($ip, ',')) {
+        $ip = trim(explode(',', $ip)[0]);
+    }
+
+    $stmt = $conn->prepare(
+        "INSERT INTO audit_logs
+            (admin_user_id, action_type, entity_type, entity_id, old_value, new_value, ip_address)
+         VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+
+    if ($stmt) {
+        $stmt->bind_param(
+            'ississs',
+            $admin_user_id,
+            $action_type,
+            $entity_type,
+            $entity_id,
+            $old_value,
+            $new_value,
+            $ip
+        );
+        $stmt->execute();
+        $stmt->close();
+    }
+}
