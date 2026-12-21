@@ -19,8 +19,8 @@ $cartCount = cart_count($conn);
     <?php if (!empty($_SESSION['user_id'])): ?><a href="<?= e(u('/my_orders.php')) ?>">My orders</a><?php endif; ?>
     <?php if (is_admin()): ?><a href="<?= e(u('/manage_products.php')) ?>">Manage products</a>
       <a href="<?= e(u('/admin_orders.php')) ?>">Manage orders</a><?php endif; ?>
-    <a href="<?= e(u('/profile.php')) ?>" class="who"><?= e($_SESSION['full_name'] ?? '') ?></a>
-      <span class="who"><?= e($_SESSION['full_name'] ?? '') ?></span>
+    <?php if (!empty($_SESSION['user_id'])): ?>
+      <a href="<?= e(u('/profile.php')) ?>" class="who"><?= e($_SESSION['full_name'] ?? '') ?></a>
       <form method="post" action="<?= e(u('/auth/logout.php')) ?>" class="inline">
         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <button type="submit" class="link">Logout</button>
