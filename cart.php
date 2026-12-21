@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
   <?php if ($cart['problems']): ?>
     <p class="muted">Please fix the highlighted items before checking out.</p>
   <?php else: ?>
-    <p><a class="btn" href="<?= e(u('/products.php')) ?>">Back</a></p>
+    <p><a class="btn" href="<?= e(u('/product.php')) ?>">Back</a></p>
     <p><a class="btn" href="<?= e(u('/checkout.php')) ?>">Proceed to checkout</a></p>
   <?php endif; ?>
 <?php endif; ?>
