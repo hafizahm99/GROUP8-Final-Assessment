@@ -14,6 +14,11 @@ if ($id) {
 if (!$p) { http_response_code(404); exit('Product not found.'); }
 $title = $p['product_name'];
 require __DIR__ . '/includes/header.php';
+<p style="margin-bottom: 16px;">
+    <a href="<?= e(u('/products.php')) ?>" style="color: #8b3a0e; text-decoration: none; font-weight: bold;">
+        &larr; Back to Products
+    </a>
+</p>
 ?>
 <article class="detail">
   <?= product_img($p['image_path'], $p['product_name']) ?>
