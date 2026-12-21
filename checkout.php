@@ -287,6 +287,12 @@ require __DIR__ . '/includes/header.php';
 
 <?php else: ?>
 
+    <p style="margin-bottom: 16px;">
+        <a href="<?= e(u('/cart.php')) ?>" style="color: #8b3a0e; text-decoration: none; font-weight: bold;">
+            &larr; Back to Cart
+        </a>
+    </p>
+
     <?php if ($checkoutError): ?>
         <p class="error"><?= e($checkoutError) ?></p>
     <?php endif; ?>
