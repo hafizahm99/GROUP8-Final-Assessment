@@ -225,6 +225,9 @@ if (!$result) {
         <a href="index.php" class="back-button">
             &larr; Back to Store
         </a>
+             <a href="admin_orders.php" class="add-button" style="background-color:#2864a5;">
+            Manage Orders
+        </a>
 
         <a href="add_product.php" class="add-button">
             + Add Product
